@@ -6,6 +6,8 @@ Built with Next.js (App Router, TypeScript, Tailwind CSS) and Supabase (Postgres
 
 **Live site:** https://blockwise-three.vercel.app
 
+**Mac menu bar app:** see [`mac/README.md`](mac/README.md) to download it or build it.
+
 ## Project status
 
 | Milestone | Status |
@@ -68,8 +70,10 @@ src/
   lib/
     supabase/             Browser, server and proxy Supabase clients
     types.ts              Row types matching the database
+  app/api/v1/             Token-authenticated API used by the Mac app
   proxy.ts                Refreshes the auth session; redirects logged-out users
 supabase/migrations/      Database schema (run in the Supabase SQL Editor)
+mac/                      Blockwise for Mac (Swift menu bar app)
 ```
 
 ## Data model
