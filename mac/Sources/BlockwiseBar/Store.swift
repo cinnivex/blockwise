@@ -340,4 +340,18 @@ final class Store: ObservableObject {
     }
 
     private func mockAction(_ call: @escaping () async throws -> TimerResult) -> Bool { true }
+
+    /// Test hooks (mock mode only): start a timer that began `secondsAgo`, or stop it.
+    func mockStart(secondsAgo: TimeInterval) {
+        guard mock != nil, let c = categories.first else { return }
+        let ref = CategoryRef(id: c.id, name: c.name, color: c.color)
+        let e = Entry(id: "mock-\(Int(Date().timeIntervalSince1970))",
+                      startedAt: ISODate.string(Date().addingTimeInterval(-secondsAgo)), endedAt: nil, category: ref)
+        running = Running(entry: e, category: ref)
+    }
+
+    func mockStop() {
+        guard mock != nil else { return }
+        running = nil
+    }
 }
